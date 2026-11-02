@@ -1,5 +1,6 @@
 import { renderHook, act } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { SheetColumnId } from '@/shared/types/sheet-column';
 import type {
   SheetCellEditTarget,
   SheetCellEditorMode,
@@ -39,7 +40,10 @@ const makeFocus = (target: SheetCellEditTarget | null) => {
     setMode,
     setTarget,
     findCellElement: vi.fn(),
-    resolveEstimatedTarget: vi.fn(),
+    // store-fresh target: row/column이 TEXT_TARGET과 일치하면 동일 target 반환
+    resolveEstimatedTarget: vi.fn((row: number, col: SheetColumnId) =>
+      target && row === target.rowIndex && col === target.column ? target : null,
+    ),
     resolveMeasuredTarget,
     focusWrapIfNeeded: vi.fn(),
     focusSelectionTarget,

@@ -75,10 +75,11 @@ const registerSheetClipKeys = (shortcuts: ShortcutsApi, getActions: () => SheetS
     ),
     defineSheetKey(
       SHORTKEY_IDS.PASTE,
-      (event) => {
+      (_event) => {
         const actions = getActions();
         if (actions.isEditing()) return;
-        event.preventDefault();
+        // preventDefault 하지 않는다 — contenteditable가 focus+selectAll된 뒤 native paste가
+        // contenteditable에 떨어진다. keydown preventDefault는 native paste를 차단한다.
         actions.clipPaste();
       },
       { placeholder: SHORTKEY_PLACEHOLDERS.PASTE, type: SHORTKEY_TYPES.DOWN },

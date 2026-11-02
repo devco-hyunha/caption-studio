@@ -2,12 +2,20 @@ import { describe, expect, it } from 'vitest';
 import { encodeCellHtml, resolveCommitValue } from './encode-cell-html';
 
 describe('encodeCellHtml (entities encodeHtml 위임)', () => {
-  it('color 속성은 보존, style·나머지 속성은 제거한다', () => {
+  it('font mode: color를 hex로 정규화·나머지 속성은 제거한다', () => {
     const el = document.createElement('div');
     el.innerHTML = '<font color="#ff0000" data-x="1">hi</font>';
     const out = encodeCellHtml(el);
-    expect(out).toContain('color="#ff0000"');
+    expect(out).toContain('color="#FF0000"');
     expect(out).not.toContain('data-x');
+  });
+
+  it('native paste style color를 font로 복원한다', () => {
+    const el = document.createElement('div');
+    el.innerHTML = '<span style="color: rgb(150, 150, 150);">이것으로<br>머리</span>';
+    const out = encodeCellHtml(el);
+    expect(out).toContain('<font color="#969696">');
+    expect(out).not.toContain('span');
   });
 
   it('원본 DOM을 변형하지 않는다 (clone)', () => {

@@ -93,6 +93,13 @@ const SheetBody = ({
 
   useSheetShortkey({ getActions: getShortkeyActions });
 
+  // 초기 포커스: current(target)가 비면 첫 행 text 셀 focus
+  useEffect(() => {
+    if (target != null || rows.length === 0) return;
+    cellEdit.applyFocus(0, 'text');
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- mount 1회, rows 로드 후 초기 focus
+  }, []);
+
   const playbackSet = usePlaybackSet();
 
   const handleBodyScroll = (event: UIEvent<HTMLDivElement>) => {

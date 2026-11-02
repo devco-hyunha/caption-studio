@@ -50,6 +50,7 @@ const useSheetCellEditor = (params: UseSheetCellEditorParams): UseSheetCellEdito
     setTarget,
     focusSelectionTarget,
     resolveMeasuredTarget,
+    resolveEstimatedTarget,
   } = focus;
 
   const { markBootstrap } = useEditInputSync({ mode, target, inputRef, modeRef });
@@ -114,12 +115,11 @@ const useSheetCellEditor = (params: UseSheetCellEditorParams): UseSheetCellEdito
     // 에딧 진입 직전 검색 패널 닫기
     closeSearchPanel();
 
+    // F2/Enter(cell 없음)는 focus 스냅샷 targetRef.value가 stale일 수 있어 store 최신값으로 재로드
     const next: SheetCellEditTarget | null =
       cell != null
         ? resolveMeasuredTarget(rowIndex, column, cell)
-        : targetRef.current?.rowIndex === rowIndex && targetRef.current.column === column
-          ? targetRef.current
-          : null;
+        : resolveEstimatedTarget(rowIndex, column);
     if (!next) return;
 
     markBootstrap(false);

@@ -86,7 +86,7 @@ const SheetCell = ({
           data-slot="sheet-cell-content"
           className={cn(
             'min-w-0 flex-1 overflow-hidden break-words whitespace-normal',
-            '[&_b]:font-bold [&_i]:italic [&_u]:underline',
+            '[&_b]:font-bold [&_font]:break-words [&_font]:no-underline [&_i]:italic [&_u]:underline',
           )}
           dangerouslySetInnerHTML={{ __html: html }}
         />
