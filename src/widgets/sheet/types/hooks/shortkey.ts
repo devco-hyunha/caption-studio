@@ -7,6 +7,7 @@ import type {
 import type { SheetColorCommand } from '@/shared/types/color-command';
 import type { UseSheetClipActionsResult } from './clip';
 import type { UseSheetColorWiringResult } from './color';
+import type { UseSheetRubyWiringResult } from './ruby';
 import type { UseSheetTimeActionsResult } from './time';
 import type { UseSheetVideoActionsResult } from './video';
 
@@ -15,6 +16,7 @@ export interface UseSheetBodyShortkeyActionsParams {
   move: SheetShortkeyMoveActions;
   clip: UseSheetClipActionsResult;
   color: UseSheetColorWiringResult;
+  ruby: UseSheetRubyWiringResult;
   time: UseSheetTimeActionsResult;
   video: UseSheetVideoActionsResult;
   isEditing: Fn<boolean>;
@@ -57,6 +59,7 @@ export interface BuildSheetShortkeyActionsParams {
   removeRow: Fn<void>;
   applyTextFormat: (command: SheetTextFormatCommand) => void;
   applyColor: (command: SheetColorCommand) => void;
+  applyRuby: Fn<void>;
   clearCell: Fn<void>;
   clipCut: Fn<void>;
   clipCopy: Fn<void>;

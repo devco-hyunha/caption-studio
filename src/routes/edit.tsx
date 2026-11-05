@@ -1,7 +1,9 @@
 import { createFileRoute, Outlet, Link } from '@tanstack/react-router';
 import { useCallback } from 'react';
+import { useSheetStore } from '@/entities/subtitle-sheet';
 import { useSheetFormatStore } from '@/features/sheet-format';
 import { useSheetHistoryStore } from '@/features/sheet-history';
+import { applyRubyToText, useRubyStore } from '@/features/sheet-ruby';
 import { useSheetSearchStore } from '@/features/sheet-search';
 import { rebuildVideoTimeSlotsFromActiveSheet } from '@/features/video-sync';
 import { useConfirm } from '@/shared/lib/confirm/use-confirm';
@@ -13,6 +15,21 @@ import { ConfirmDialog } from '@/shared/ui/confirm-dialog';
 import { Toaster } from '@/shared/ui/toaster';
 import { DEFAULT_ESTIMATE_ROW_HEIGHT, SheetPanel, useSheets } from '@/widgets/sheet';
 import { VideoPlayer } from '@/widgets/video-player';
+
+/** SMI→SRT 전환 — 전 탭 text에 루비 변환 정책 적용 */
+const applyRubyPolicyOnFormatSwitch = (from: SubtitleFormat, to: SubtitleFormat) => {
+  if (from !== 'smi' || to !== 'srt') return;
+  const mode = useRubyStore.getState().mode;
+  useSheetStore.setState((state) => ({
+    sheets: state.sheets.map((sheet) => ({
+      ...sheet,
+      timelines: sheet.timelines.map((timeline) => ({
+        ...timeline,
+        text: applyRubyToText(timeline.text, mode),
+      })),
+    })),
+  }));
+};
 
 const EditPage = () => {
   const format = useSheetFormatStore((state) => state.format);
@@ -46,6 +63,7 @@ const EditPage = () => {
 
   /** 포맷 전환 — confirm 게이트 후 적용 */
   const applyFormat = (next: SubtitleFormat) => {
+    applyRubyPolicyOnFormatSwitch(format, next);
     setFormat(next);
     // 포맷 전환은 전 탭 timelines 변환 → 전 탭 history reset (리뷰 H1)
     useSheetHistoryStore.getState().resetForSheets(tabs.length, activeTabIndex);

@@ -40,6 +40,7 @@ const DICTIONARY_KEYS = [
   'toolbar.underline',
   'toolbar.editOn',
   'toolbar.editOff',
+  'toolbar.ruby',
   // search — 검색 패널
   'search.label',
   'search.input',
@@ -204,6 +205,11 @@ const DICTIONARY_KEYS = [
   'shortkey.color6',
   'shortkey.color7',
   'shortkey.colorClear',
+  'shortkey.ruby',
+  // ruby — 설정 일반 섹션
+  'ruby.settingsTitle',
+  'ruby.strip',
+  'ruby.paren',
 ] as const;
 
 export type DictionaryKey = (typeof DICTIONARY_KEYS)[number];

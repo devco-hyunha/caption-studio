@@ -31,6 +31,7 @@ const ja: LocaleDictionary = {
   'toolbar.underline': '下線',
   'toolbar.editOn': 'シート編集 ON',
   'toolbar.editOff': 'シート編集 OFF',
+  'toolbar.ruby': 'ルビ',
 
   'search.label': '字幕検索',
   'search.input': 'ワード検索',
@@ -196,6 +197,10 @@ const ja: LocaleDictionary = {
   'shortkey.color6': 'カラー7',
   'shortkey.color7': 'カラー8',
   'shortkey.colorClear': 'カラーリセット',
+  'shortkey.ruby': 'ルビ',
+  'ruby.settingsTitle': 'ルビ変換',
+  'ruby.strip': '削除（本文のみ）',
+  'ruby.paren': '括弧（本文(読み)）',
 };
 
 export { ja };

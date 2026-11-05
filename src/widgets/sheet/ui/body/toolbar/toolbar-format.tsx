@@ -11,12 +11,14 @@ import type { SheetToolbarFormatProps } from '../../../types';
  * 팔레트 스와치 8개는 트리거 열림(open) 상태에서만 표시. 스와치 클릭 시 color0..7 command 실행.
  */
 const ToolbarFormat = ({
+  format,
   actions: {
     isEditing,
     handleEditToggleClick,
     handleFormatClick,
     handleColorReset,
     handleColorClick,
+    handleRubyClick,
   },
 }: SheetToolbarFormatProps) => {
   const editOn = useT('toolbar.editOn');
@@ -24,6 +26,7 @@ const ToolbarFormat = ({
   const bold = useT('toolbar.bold');
   const italic = useT('toolbar.italic');
   const underline = useT('toolbar.underline');
+  const ruby = useT('toolbar.ruby');
   const colorSelect = useT('color.select');
   const colorReset = useT('color.reset');
   const paletteAria = useT('color.paletteAria');
@@ -79,6 +82,17 @@ const ToolbarFormat = ({
       >
         {underline}
       </Button>
+      {format === 'smi' ? (
+        <Button
+          type="button"
+          size="sm"
+          aria-label={ruby}
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={handleRubyClick}
+        >
+          {ruby}
+        </Button>
+      ) : null}
       <Button
         type="button"
         size="sm"

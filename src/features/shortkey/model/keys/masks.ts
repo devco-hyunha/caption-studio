@@ -44,6 +44,8 @@ export const SHORTKEY_MASKS = {
   CTRL_DOWN: 'ctrl+down',
   CTRL_ALT_LEFT: 'ctrl+alt+left',
   CTRL_ALT_RIGHT: 'ctrl+alt+right',
+  CTRL_ALT_R: 'ctrl+alt+r',
+  META_ALT_R: 'meta+alt+r',
   META_Q: 'meta+q',
   META_SPACE: 'meta+space',
   META_LEFT: 'meta+left',
@@ -132,4 +134,5 @@ export const DEFAULT_SHEET_SHORTKEY_MASKS: Record<SheetShortkeyId, string> = {
   [SHORTKEY_IDS.COLOR_6]: dualMask(SHORTKEY_MASKS.CTRL_7, SHORTKEY_MASKS.META_7),
   [SHORTKEY_IDS.COLOR_7]: dualMask(SHORTKEY_MASKS.CTRL_8, SHORTKEY_MASKS.META_8),
   [SHORTKEY_IDS.COLOR_CLEAR]: dualMask(SHORTKEY_MASKS.CTRL_9, SHORTKEY_MASKS.META_9),
+  [SHORTKEY_IDS.RUBY]: dualMask(SHORTKEY_MASKS.CTRL_ALT_R, SHORTKEY_MASKS.META_ALT_R),
 };

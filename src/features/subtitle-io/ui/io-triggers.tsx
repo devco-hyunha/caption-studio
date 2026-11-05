@@ -16,6 +16,7 @@ const IoTriggers = ({
   activeIndex,
   onImported,
   onSmiMetaChange,
+  transformText,
 }: SubtitleIoProps) => {
   const importRef = useRef<HTMLElement | null>(null);
   const exportRef = useRef<HTMLElement | null>(null);
@@ -71,6 +72,7 @@ const IoTriggers = ({
         activeIndex={activeIndex}
         onSmiMetaChange={onSmiMetaChange}
         prevFocusRef={exportRef}
+        transformText={transformText}
       />
     </>
   );

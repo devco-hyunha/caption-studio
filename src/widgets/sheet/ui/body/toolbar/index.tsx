@@ -48,7 +48,7 @@ const SheetBodyToolbar = ({
       )}
     >
       <ToolbarButtons actions={actions} />
-      <ToolbarFormat actions={actions} />
+      <ToolbarFormat format={format} actions={actions} />
       <ToolbarSearch
         format={format}
         timelines={timelines}

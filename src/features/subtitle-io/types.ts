@@ -53,6 +53,11 @@ export interface ExportSubtitleOptions {
   filename: string;
   /** SRT/VTT 스타일 제거 */
   removeStyle?: boolean;
+  /**
+   * 보내기 직전 text 변환 — widget이 루비 정책 등을 주입 (feature 수평 import 회피).
+   * SRT/VTT에만 적용하는 여부는 호출측이 결정.
+   */
+  transformText?: (text: string) => string;
   /** JSON/Excel 열·배열 형태 smi|srt */
   dataFormat?: SubtitleFormat;
   /** 다중 탭 선택 — smi/srt/vtt zip 대상 */
@@ -98,6 +103,8 @@ export interface SubtitleExportModalProps {
   /** SMI 메타 편집 — 활성 탭 영속 필드 갱신 */
   onSmiMetaChange: (index: number, meta: SmiMeta) => void;
   prevFocusRef: RefObject<HTMLElement | null>;
+  /** 보내기 text 변환 — SRT/VTT 루비 정책 등 (widget 주입) */
+  transformText?: (text: string, exportFormat: SubtitleExportFormat) => string;
 }
 
 /** I/O 트리거 — 툴바 버튼 2개 + 모달 조립 */
@@ -108,4 +115,6 @@ export interface SubtitleIoProps {
   activeIndex: number;
   onImported: (timelines: SheetTimelineItem[]) => void;
   onSmiMetaChange: (index: number, meta: SmiMeta) => void;
+  /** 보내기 text 변환 — SRT/VTT 루비 정책 등 (widget 주입) */
+  transformText?: (text: string, exportFormat: SubtitleExportFormat) => string;
 }

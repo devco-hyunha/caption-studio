@@ -31,6 +31,7 @@ const en: LocaleDictionary = {
   'toolbar.underline': 'Underline',
   'toolbar.editOn': 'Edit Subtitle ON',
   'toolbar.editOff': 'Edit Subtitles OFF',
+  'toolbar.ruby': 'Ruby',
 
   'search.label': 'Search subtitle',
   'search.input': 'Enter search term',
@@ -199,6 +200,10 @@ const en: LocaleDictionary = {
   'shortkey.color6': 'Color 7',
   'shortkey.color7': 'Color 8',
   'shortkey.colorClear': 'Initialize Text Color',
+  'shortkey.ruby': 'Ruby',
+  'ruby.settingsTitle': 'Ruby conversion',
+  'ruby.strip': 'Strip (base only)',
+  'ruby.paren': 'Parentheses (base(reading))',
 };
 
 export { en };

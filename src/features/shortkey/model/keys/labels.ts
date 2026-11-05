@@ -41,6 +41,7 @@ export const SHORTKEY_PLACEHOLDERS = {
   COLOR_6: 'color-7',
   COLOR_7: 'color-8',
   COLOR_CLEAR: 'color-reset',
+  RUBY: 'ruby',
 } as const;
 
 /** id → 사전 라벨 키 (`shortkey.<id>`) — 라벨 있는 키만 */
@@ -81,4 +82,5 @@ export const SHORTKEY_LABEL_KEYS = {
   [SHORTKEY_IDS.COLOR_6]: 'shortkey.color6',
   [SHORTKEY_IDS.COLOR_7]: 'shortkey.color7',
   [SHORTKEY_IDS.COLOR_CLEAR]: 'shortkey.colorClear',
+  [SHORTKEY_IDS.RUBY]: 'shortkey.ruby',
 } as const satisfies Record<string, DictionaryKey>;

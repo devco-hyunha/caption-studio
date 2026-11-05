@@ -28,6 +28,7 @@ const baseActions = (overrides: Partial<SheetShortkeyActions> = {}): SheetShortk
   removeRow: vi.fn(),
   applyTextFormat: vi.fn(),
   applyColor: vi.fn(),
+  applyRuby: vi.fn(),
   clearCell: vi.fn(),
   clipCut: vi.fn(),
   clipCopy: vi.fn(),

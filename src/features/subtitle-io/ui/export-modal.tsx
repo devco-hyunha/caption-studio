@@ -27,6 +27,7 @@ const SubtitleExportModal = ({
   activeIndex,
   onSmiMetaChange,
   prevFocusRef,
+  transformText,
 }: SubtitleExportModalProps) => {
   const [selected, setSelected] = useState<number[]>([activeIndex]);
   const [exportFormatState, setExportFormatState] = useState<{
@@ -109,6 +110,7 @@ const SubtitleExportModal = ({
         removeStyle: showsRemoveStyle ? removeStyle : false,
         dataFormat: showsDataFormat ? dataFormat : undefined,
         locale,
+        transformText: transformText ? (text) => transformText(text, exportFormat) : undefined,
       });
       success(successLabel);
       onOpenChange(false);

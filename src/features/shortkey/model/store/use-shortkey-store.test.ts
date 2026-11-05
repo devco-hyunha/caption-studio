@@ -56,7 +56,7 @@ describe('useShortkeyStore', () => {
   });
 
   it('isCustomShortkeyId covers the approved 22 ids and excludes fixed keys', () => {
-    expect(CUSTOM_SHORTKEY_IDS).toHaveLength(22);
+    expect(CUSTOM_SHORTKEY_IDS).toHaveLength(23);
     expect(isCustomShortkeyId(SHORTKEY_IDS.SEARCH, CUSTOM_SHORTKEY_IDS)).toBe(true);
     expect(isCustomShortkeyId(SHORTKEY_IDS.CUE_NEXT, CUSTOM_SHORTKEY_IDS)).toBe(true);
     expect(isCustomShortkeyId(SHORTKEY_IDS.COLOR_0, CUSTOM_SHORTKEY_IDS)).toBe(true);

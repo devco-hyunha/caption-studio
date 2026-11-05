@@ -36,6 +36,27 @@ describe('encodeCellHtml (entities encodeHtml 위임)', () => {
     expect(encodeCellHtml(null)).toBe('');
     expect(encodeCellHtml(undefined)).toBe('');
   });
+
+  it('루비 rt의 nbsp를 제거하고 읽기는 유지한다', () => {
+    const el = document.createElement('div');
+    el.innerHTML = '<ruby>漢<rt>\u00A0서울</rt></ruby>';
+    expect(encodeCellHtml(el)).toBe('<ruby>漢<rt>서울</rt></ruby>');
+  });
+
+  it('에딧 루비 span을 ruby로 직렬화하고 nbsp를 제거한다', () => {
+    const el = document.createElement('div');
+    el.innerHTML =
+      '<span data-cs-ruby="wrap"><span data-cs-ruby="base">漢</span><span data-cs-ruby="rt">\u00A0서울</span></span>';
+    expect(encodeCellHtml(el)).toBe('<ruby>漢<rt>서울</rt></ruby>');
+    // 원본 DOM 유지
+    expect(el.querySelector('[data-cs-ruby="wrap"]')).not.toBeNull();
+  });
+
+  it('빈 rt 루비는 unwrap', () => {
+    const el = document.createElement('div');
+    el.innerHTML = '<ruby>漢<rt>\u00A0</rt></ruby>';
+    expect(encodeCellHtml(el)).toBe('漢');
+  });
 });
 
 describe('resolveCommitValue', () => {

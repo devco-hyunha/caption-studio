@@ -34,6 +34,10 @@ const SheetCellEditor = ({
     inputEvents?.onInputBlur?.();
   };
 
+  const handleInput = () => {
+    inputEvents?.onInput?.();
+  };
+
   return (
     <div
       ref={wrapRef as Ref<HTMLDivElement>}
@@ -86,6 +90,7 @@ const SheetCellEditor = ({
         tabIndex={-1}
         onKeyDown={handleInputKeyDown}
         onClick={handleInputClick}
+        onInput={handleInput}
         onBlur={handleInputBlur}
       />
     </div>

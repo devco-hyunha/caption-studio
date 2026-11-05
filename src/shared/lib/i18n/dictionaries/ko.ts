@@ -31,6 +31,7 @@ const ko: LocaleDictionary = {
   'toolbar.underline': '밑줄',
   'toolbar.editOn': '자막편집 ON',
   'toolbar.editOff': '자막편집 OFF',
+  'toolbar.ruby': '루비',
 
   'search.label': '자막 검색',
   'search.input': '검색어 입력',
@@ -197,6 +198,10 @@ const ko: LocaleDictionary = {
   'shortkey.color6': '색상 7',
   'shortkey.color7': '색상 8',
   'shortkey.colorClear': '글자 색 초기화',
+  'shortkey.ruby': '루비',
+  'ruby.settingsTitle': '루비 변환',
+  'ruby.strip': '제거 (본문만)',
+  'ruby.paren': '괄호 (본문(읽기))',
 };
 
 export { ko };

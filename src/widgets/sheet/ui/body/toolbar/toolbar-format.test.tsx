@@ -4,8 +4,8 @@ import { useLocaleStore } from '@/shared/lib/i18n';
 import type { SheetToolbarFormatActions } from '../../../types';
 import { ToolbarFormat } from './toolbar-format';
 
-const renderFormat = (actions: SheetToolbarFormatActions) => {
-  render(<ToolbarFormat actions={actions} />);
+const renderFormat = (actions: SheetToolbarFormatActions, format: 'smi' | 'srt' = 'smi') => {
+  render(<ToolbarFormat format={format} actions={actions} />);
 };
 
 const baseActions: (overrides?: Partial<SheetToolbarFormatActions>) => SheetToolbarFormatActions = (
@@ -16,6 +16,7 @@ const baseActions: (overrides?: Partial<SheetToolbarFormatActions>) => SheetTool
   handleFormatClick: vi.fn(),
   handleColorReset: vi.fn(),
   handleColorClick: vi.fn(),
+  handleRubyClick: vi.fn(),
   ...overrides,
 });
 
@@ -63,6 +64,19 @@ describe('ToolbarFormat — 서식 버튼', () => {
     expect(actions.handleFormatClick).toHaveBeenNthCalledWith(1, 'bold');
     expect(actions.handleFormatClick).toHaveBeenNthCalledWith(2, 'italic');
     expect(actions.handleFormatClick).toHaveBeenNthCalledWith(3, 'underline');
+  });
+
+  it('SMI — 루비 버튼 표시·클릭', () => {
+    const actions = baseActions();
+    renderFormat(actions, 'smi');
+
+    fireEvent.click(screen.getByRole('button', { name: '루비' }));
+    expect(actions.handleRubyClick).toHaveBeenCalledTimes(1);
+  });
+
+  it('SRT — 루비 버튼 숨김', () => {
+    renderFormat(baseActions(), 'srt');
+    expect(screen.queryByRole('button', { name: '루비' })).not.toBeInTheDocument();
   });
 
   it('color-reset 클릭 — handleColorReset 호출', () => {

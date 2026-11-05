@@ -5,6 +5,7 @@ import { registerSheetColorKeys } from '../color/color-keys';
 import { registerSheetEditKeys } from '../edit/edit-keys';
 import { registerSheetMoveKeys } from '../move/move-keys';
 import { registerSheetMutateKeys } from '../mutate/mutate-keys';
+import { registerSheetRubyKeys } from '../ruby/ruby-keys';
 import { registerSheetSelectionKeys } from '../selection/selection-keys';
 import { registerSheetSearchKeys } from '../search/search-keys';
 import { registerSheetTimeKeys } from '../time/time-keys';
@@ -25,6 +26,7 @@ const registerSheetNavigationKeys = (
   registerSheetMutateKeys(shortcuts, getActions);
   registerSheetClipKeys(shortcuts, getActions);
   registerSheetColorKeys(shortcuts, getActions);
+  registerSheetRubyKeys(shortcuts, getActions);
   registerSheetTimeKeys(shortcuts, getActions);
   registerSheetVideoKeys(shortcuts, getActions);
   registerSheetSearchKeys(shortcuts, getActions);

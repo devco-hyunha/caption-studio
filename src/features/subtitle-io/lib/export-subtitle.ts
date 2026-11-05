@@ -12,6 +12,28 @@ import { toSubtitleTimelines } from './to-subtitle-timeline';
 import { buildSubtitleZip, buildTabPayload } from './build-zip';
 import { EXTENSION_BY_FORMAT, ZIP_EXTENSION } from './constants';
 import type { BuiltExportFile, ExportSubtitleOptions, ExportWorkbookTab } from '../types';
+import type { SheetTimelineItem } from '@/entities/subtitle-sheet';
+
+/** 보내기 직전 text 변환 — transformText 없으면 원본 */
+const mapTimelineTexts = (
+  timelines: readonly SheetTimelineItem[],
+  transformText?: (text: string) => string,
+): readonly SheetTimelineItem[] => {
+  if (!transformText) return timelines;
+  return timelines.map((timeline) => ({
+    ...timeline,
+    text: transformText(timeline.text ?? ''),
+  }));
+};
+
+const mapWorkbookTabs = (
+  tabs: readonly ExportWorkbookTab[],
+  transformText?: (text: string) => string,
+): ExportWorkbookTab[] =>
+  tabs.map((tab) => ({
+    ...tab,
+    timelines: mapTimelineTexts(tab.timelines, transformText),
+  }));
 
 /** 기본명 `caption` + 확장자 append */
 const buildFilename = (filename: string, exportFormat: SubtitleExportFormat | 'zip') => {
@@ -37,7 +59,7 @@ const buildJsonWorkbookPayload = (
   options: ExportSubtitleOptions,
   dataFormat: SubtitleFormat,
 ): string => {
-  const tabs = resolveWorkbookTabs(options);
+  const tabs = mapWorkbookTabs(resolveWorkbookTabs(options), options.transformText);
   const sheets = tabs.map((tab) => ({
     name: tab.name,
     timelines: formatExportData({
@@ -63,7 +85,7 @@ const buildExportFile = (options: ExportSubtitleOptions): BuiltExportFile => {
   if (options.exportFormat === 'excel') {
     const tabs = resolveWorkbookTabs(options).map((tab) => ({
       name: tab.name,
-      timelines: toSubtitleTimelines(tab.timelines),
+      timelines: toSubtitleTimelines(mapTimelineTexts(tab.timelines, options.transformText)),
     }));
     const bytes = buildExcel({
       sheetFormat: options.sheetFormat,
@@ -90,10 +112,11 @@ const buildExportFile = (options: ExportSubtitleOptions): BuiltExportFile => {
   const removeStyle = resolveRemoveStyle(options.exportFormat, options.removeStyle);
   const encoding = exportEncoding(options.exportFormat, options.encoding);
 
-  const tabs =
+  const rawTabs =
     options.selectedTabs && options.selectedTabs.length > 0
       ? options.selectedTabs
       : [{ name: 'Sheet1', timelines: options.timelines }];
+  const tabs = mapWorkbookTabs(rawTabs, options.transformText);
 
   if (tabs.length > 1) {
     const bytes = buildSubtitleZip(tabs, {

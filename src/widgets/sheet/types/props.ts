@@ -91,6 +91,8 @@ export interface SheetToolbarFormatActions {
   handleColorReset: Fn<void>;
   /** 팔레트 스와치 버튼 — color0..7 command, color 훅 applyColor (에딧·다중·단건 분기 내장) */
   handleColorClick: (command: SheetColorCommand) => void;
+  /** 루비 버튼 — 에딧 selection wrap */
+  handleRubyClick: Fn<void>;
 }
 
 /** toolbar 소비 필드 번들 — composite action 결과 중 toolbar가 쓰는 부분만 (ISP) */
@@ -122,8 +124,9 @@ export interface SheetToolbarButtonsProps {
   actions: SheetBodyToolbarActions;
 }
 
-/** toolbar 서식 섹션 — sheet-edit 토글·B/I/U (번들 소비) */
+/** toolbar 서식 섹션 — sheet-edit 토글·B/I/U·루비(SMI) (번들 소비) */
 export interface SheetToolbarFormatProps {
+  format: SubtitleFormat;
   actions: SheetToolbarFormatActions;
 }
 
@@ -232,6 +235,7 @@ export interface SheetCellEvents {
 export interface SheetInputEvents {
   onInputKeyDown?: (event: ReactKeyboardEvent<HTMLDivElement>) => void;
   onInputClick?: (event: MouseEvent<HTMLDivElement>) => void;
+  onInput?: Fn<void>;
   onInputBlur?: Fn<void>;
 }
 

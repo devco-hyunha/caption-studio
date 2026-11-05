@@ -1,6 +1,6 @@
 /** shortkey 시트 키 바인딩 타입 (S2: 이동·에딧·선택·CRUD) — 엔진 규격은 shared */
 
-import type { RefObject } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import type { Fn } from '@/shared/types/fn';
 import type { SheetColorCommand } from '@/shared/types/color-command';
 import type { ShortcutKeyHandler } from '@/shared/types/shortkey';
@@ -68,6 +68,8 @@ export interface SheetShortkeyActions extends SheetShortkeyMoveActions {
   applyTextFormat: (command: SheetTextFormatCommand) => void;
   /** color0~7·color_clear — 다중·에딧·단건 분기(훅 내장) */
   applyColor: (command: SheetColorCommand) => void;
+  /** 루비 — 에딧 중 선택 텍스트 wrap (비에딧 no-op) */
+  applyRuby: Fn<void>;
   /** Backspace/Delete — text/memo 셀 비우기 (비에딧) */
   clearCell: Fn<void>;
   /** Ctrl+X — 비에딧 text/memo cut */
@@ -124,6 +126,8 @@ export interface ShortkeySettingsProps {
   onOpenChange: (open: boolean) => void;
   /** 다이얼로그 진입 시 저장 포커스 — 닫힘 시 복원 */
   prevFocusRef: RefObject<HTMLElement | null>;
+  /** 일반 설정 슬롯 — 라우트가 feature UI를 조립 (FSD 수평 import 회피) */
+  generalSection?: ReactNode;
 }
 
 /** 고정키 행 props — kbd 렌더 대상은 라벨 있는 키 */

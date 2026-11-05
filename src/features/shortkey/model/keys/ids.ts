@@ -49,6 +49,7 @@ export const SHORTKEY_IDS = {
   COLOR_6: 'color6',
   COLOR_7: 'color7',
   COLOR_CLEAR: 'colorClear',
+  RUBY: 'ruby',
 } as const;
 
 export const SHORTKEY_TYPES = {

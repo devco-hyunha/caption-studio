@@ -77,6 +77,7 @@ const makeCellEdit = (overrides: Partial<UseSheetCellEditResult> = {}): UseSheet
   inputEvents: {
     onInputKeyDown: vi.fn(),
     onInputClick: vi.fn(),
+    onInput: vi.fn(),
     onInputBlur: vi.fn(),
   },
   ...overrides,

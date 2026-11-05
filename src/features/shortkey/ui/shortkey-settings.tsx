@@ -6,8 +6,13 @@ import { DialogShell } from '@/shared/ui/dialog-shell';
 import { CustomKeyRow } from './rows/custom-key';
 import { FixedKeyRow } from './rows/fixed-key';
 
-/** 단축키 설정 패널 — 커스텀 변경 폼 + 고정 목록(kbd 라벨만). `/edit/settings` 라우트 셸 */
-const ShortkeySettings = ({ open, onOpenChange, prevFocusRef }: ShortkeySettingsProps) => {
+/** 단축키 설정 패널 — 일반 슬롯 + 커스텀 변경 폼 + 고정 목록. `/edit/settings` 라우트 셸 */
+const ShortkeySettings = ({
+  open,
+  onOpenChange,
+  prevFocusRef,
+  generalSection,
+}: ShortkeySettingsProps) => {
   const title = useT('shortkey.button');
   const customTitle = useT('shortkey.custom');
   const fixedTitle = useT('shortkey.fixed');
@@ -43,6 +48,7 @@ const ShortkeySettings = ({ open, onOpenChange, prevFocusRef }: ShortkeySettings
       onEscapeKeyDown={handleEscapeKeyDown}
     >
       <div className="flex flex-col gap-4">
+        {generalSection}
         <section aria-label={customTitle}>
           <h2 className="text-md mb-2 font-bold">{customTitle}</h2>
           <ul>

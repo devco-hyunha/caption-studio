@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { rubyToEditHtml } from '@/features/sheet-ruby';
 import type { UseEditInputSyncParams } from '../../../types';
 import { isTextColumn } from '../../columns/columns';
 import { focusEditorInput } from './edit-surface';
@@ -26,7 +27,9 @@ const useEditInputSync = ({ mode, target, inputRef, modeRef }: UseEditInputSyncP
       const bootstrap = bootstrapRef.current;
       if (!bootstrap || bootstrap.applied) return;
       bootstrap.applied = true;
-      input.innerHTML = isTextColumn(target.column) ? `${target.value}<br>` : target.value;
+      input.innerHTML = isTextColumn(target.column)
+        ? `${rubyToEditHtml(target.value)}<br>`
+        : target.value;
       focusEditorInput(input, true);
       return;
     }

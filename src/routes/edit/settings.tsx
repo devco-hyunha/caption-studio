@@ -1,6 +1,7 @@
 import { createFileRoute, useNavigate } from '@tanstack/react-router';
 import { useEffect, useRef } from 'react';
 import { ShortkeySettings } from '@/features/shortkey';
+import { RubySettingsSection } from '@/features/sheet-ruby';
 
 /** `/edit/settings` — 부모(`EditPage`) 마운트 유지 + Radix Dialog 팝업. 닫기 = parent navigate */
 const EditSettingsPage = () => {
@@ -16,7 +17,14 @@ const EditSettingsPage = () => {
     if (!open) navigate({ to: '/edit' });
   };
 
-  return <ShortkeySettings open onOpenChange={handleOpenChange} prevFocusRef={prevFocusRef} />;
+  return (
+    <ShortkeySettings
+      open
+      onOpenChange={handleOpenChange}
+      prevFocusRef={prevFocusRef}
+      generalSection={<RubySettingsSection />}
+    />
+  );
 };
 
 export const Route = createFileRoute('/edit/settings')({

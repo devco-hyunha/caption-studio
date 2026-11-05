@@ -26,6 +26,8 @@ export type { UseSheetClipActionsParams, UseSheetClipActionsResult } from './cli
 
 export type { UseSheetColorWiringParams, UseSheetColorWiringResult } from './color';
 
+export type { UseSheetRubyWiringParams, UseSheetRubyWiringResult } from './ruby';
+
 export type { UseSheetTimeActionsParams, UseSheetTimeActionsResult } from './time';
 
 export type { UseSheetVideoActionsParams, UseSheetVideoActionsResult } from './video';

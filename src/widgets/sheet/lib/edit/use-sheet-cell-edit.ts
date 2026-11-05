@@ -59,6 +59,7 @@ const useSheetCellEdit = (params: UseSheetCellEditParams): UseSheetCellEditResul
     insertEditorLineBreak,
     handleInputKeyDown,
     handleInputClick,
+    handleInput,
     handleEditorBlur,
   } = editor;
 
@@ -142,6 +143,7 @@ const useSheetCellEdit = (params: UseSheetCellEditParams): UseSheetCellEditResul
     inputEvents: {
       onInputKeyDown: handleInputKeyDown,
       onInputClick: handleInputClick,
+      onInput: handleInput,
       onInputBlur: handleEditorBlur,
     },
   };

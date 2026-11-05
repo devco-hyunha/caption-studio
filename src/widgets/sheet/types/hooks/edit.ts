@@ -93,5 +93,6 @@ export interface UseSheetCellEditorResult extends EditResultShared {
   commitEdit: (keepFocus?: boolean) => void;
   handleInputKeyDown: (event: ReactKeyboardEvent<HTMLDivElement>) => void;
   handleInputClick: (event: MouseEvent<HTMLDivElement>) => void;
+  handleInput: Fn<void>;
   handleEditorBlur: Fn<void>;
 }

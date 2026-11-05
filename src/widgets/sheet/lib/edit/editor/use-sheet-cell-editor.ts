@@ -3,6 +3,11 @@ import {
   MouseEvent as ReactMouseEvent,
   useState,
 } from 'react';
+import {
+  cleanupEmptyRubyIn,
+  normalizeNativeRubyInEditor,
+  rubyToEditHtml,
+} from '@/features/sheet-ruby';
 import type { ShortcutKeyHandler } from '@/features/shortkey';
 import type { SheetColumnId } from '@/shared/types/sheet-column';
 import type {
@@ -87,6 +92,8 @@ const useSheetCellEditor = (params: UseSheetCellEditorParams): UseSheetCellEdito
     };
 
     if (isIme) {
+      // focus/clip 등으로 남은 native <ruby> 승격 (bootstrap 스킵 경로)
+      if (inputRef.current) normalizeNativeRubyInEditor(inputRef.current);
       // compositionend 전에 setMode 하면 ㅇ+ㅏ 조합이 끊김 — end에서만 동기화
       flushModeOnCompositionEnd(inputRef.current, flushMode);
       return;
@@ -96,7 +103,7 @@ const useSheetCellEditor = (params: UseSheetCellEditorParams): UseSheetCellEdito
     const input = inputRef.current;
     const current = targetRef.current;
     if (input && current && isTextColumn(current.column)) {
-      input.innerHTML = `${current.value}<br>`;
+      input.innerHTML = `${rubyToEditHtml(current.value)}<br>`;
       focusEditorInput(input, true);
     }
 
@@ -232,6 +239,15 @@ const useSheetCellEditor = (params: UseSheetCellEditorParams): UseSheetCellEdito
     if (modeRef.current === 'edit') inputRef.current?.focus();
   };
 
+  /** 붙여넣기 native ruby 정규화 · 빈 rt unwrap */
+  const handleInput = () => {
+    if (modeRef.current !== 'edit') return;
+    const input = inputRef.current;
+    if (!input) return;
+    normalizeNativeRubyInEditor(input);
+    cleanupEmptyRubyIn(input);
+  };
+
   const handleEditorBlur = () => {
     if (modeRef.current !== 'edit') return;
     window.setTimeout(() => {
@@ -261,6 +277,7 @@ const useSheetCellEditor = (params: UseSheetCellEditorParams): UseSheetCellEdito
     insertEditorLineBreak,
     handleInputKeyDown,
     handleInputClick,
+    handleInput,
     handleEditorBlur,
   };
 };

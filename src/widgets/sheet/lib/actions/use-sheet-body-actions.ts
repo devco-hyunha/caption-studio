@@ -10,6 +10,7 @@ import { useSheetSearchActions } from '../search/use-sheet-search-actions';
 import { useSheetSelectionActions } from '../selection/use-sheet-selection-actions';
 import { useSheetClipActions } from '../clip/use-sheet-clip-actions';
 import { useSheetColorWiring } from '../color/use-sheet-color-wiring';
+import { useSheetRubyWiring } from '../ruby/use-sheet-ruby-wiring';
 import { useSheetTimeActions } from '../time/use-sheet-time-actions';
 import { useSheetVideoActions } from '../video/use-sheet-video-actions';
 import { useSheetUndoActions } from '../undo/use-sheet-undo-actions';
@@ -112,6 +113,12 @@ const useSheetBodyActions = ({
     closeSearchPanel,
   });
 
+  const ruby = useSheetRubyWiring({
+    isEditing,
+    inputRef,
+    closeSearchPanel,
+  });
+
   const time = useSheetTimeActions({
     format,
     currentRowIndex,
@@ -156,6 +163,7 @@ const useSheetBodyActions = ({
     move,
     clip,
     color,
+    ruby,
     time,
     video,
     isEditing,
@@ -202,12 +210,18 @@ const useSheetBodyActions = ({
     color.applyColor(command);
   };
 
+  /** 루비 버튼 — 에딧 selection wrap */
+  const handleRubyClick = () => {
+    ruby.applyRuby();
+  };
+
   const toolbarActions = {
     isEditing: isEditSurface,
     handleEditToggleClick,
     handleFormatClick,
     handleColorReset,
     handleColorClick,
+    handleRubyClick,
     multipleActive,
     handleToggleMultipleClick,
     handleInsertAtFocus,

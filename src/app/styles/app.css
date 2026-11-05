@@ -135,3 +135,19 @@
       'ss18' on;
   }
 }
+
+/* 시트 에딧 — native <ruby> ArrowLeft 캐럿 버그 회피 (저장은 <ruby>) */
+.sheet-input [data-cs-ruby='wrap'] {
+  display: inline-flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  vertical-align: bottom;
+  line-height: 1.1;
+}
+.sheet-input [data-cs-ruby='rt'] {
+  font-size: 0.55em;
+  line-height: 1.2;
+}
+.sheet-input [data-cs-ruby='base'] {
+  line-height: 1.2;
+}

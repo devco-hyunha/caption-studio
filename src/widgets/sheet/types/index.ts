@@ -62,6 +62,8 @@ export type {
   UseSheetClipActionsResult,
   UseSheetColorWiringParams,
   UseSheetColorWiringResult,
+  UseSheetRubyWiringParams,
+  UseSheetRubyWiringResult,
   UseSheetMoveParams,
   UseSheetMoveResult,
   UseSheetSearchActionsParams,
