@@ -45,7 +45,7 @@ interface EditResultShared {
   /** shortkey용 — 셀 포커스(hidden 아님) */
   hasFocus: Fn<boolean>;
   /** 편집 중이면 커밋 후 focus 유지 가능 */
-  endEdit: (commit?: boolean) => void;
+  endEdit: (commit?: boolean, keepFocus?: boolean) => void;
   /** Esc */
   cancelEdit: Fn<void>;
   /** printable / IME → edit (지연 setMode) */

@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { useRef, useState } from 'react';
+import type { Fn } from '@/shared/types/fn';
 import { useT } from '@/shared/lib/i18n';
 import { cn } from '@/shared/lib/utils';
 import {
@@ -36,8 +37,27 @@ const SheetPanel = ({
   const panelAria = useT('sheet.panelAria');
   const columnVars = createColumnVars(format, DEFAULT_FONT_SIZE);
   const headPanelRef = useRef<HTMLDivElement>(null);
+  const finishEditRef = useRef<Fn<void>>(null);
   const [chromePortalEl, setChromePortalEl] = useState<HTMLDivElement | null>(null);
   const resolvedActiveIndex = Math.min(Math.max(0, activeTabIndex), Math.max(0, tabs.length - 1));
+
+  const handleSelectTab = (index: number) => {
+    if (!onSelectTab) return;
+    if (index !== resolvedActiveIndex) finishEditRef.current?.();
+    onSelectTab(index);
+  };
+
+  const handleAddTab = () => {
+    if (!onAddTab) return;
+    finishEditRef.current?.();
+    onAddTab();
+  };
+
+  const handleCopyTab = (index: number) => {
+    if (!onCopyTab) return;
+    finishEditRef.current?.();
+    onCopyTab(index);
+  };
 
   const handleHorizontalScroll = (scrollLeft: number) => {
     const headPanel = headPanelRef.current;
@@ -96,17 +116,18 @@ const SheetPanel = ({
           onScrollTopChange={onScrollTopChange}
           onHorizontalScroll={handleHorizontalScroll}
           onUpdateCell={onUpdateCell}
+          finishEditRef={finishEditRef}
           chromePortalEl={chromePortalEl}
         />
       </div>
       <SheetFooter
         tabs={tabs}
         activeIndex={resolvedActiveIndex}
-        onSelectTab={onSelectTab}
-        onAddTab={onAddTab}
+        onSelectTab={handleSelectTab}
+        onAddTab={handleAddTab}
         onDeleteTab={onDeleteTab}
         onRenameTab={onRenameTab}
-        onCopyTab={onCopyTab}
+        onCopyTab={handleCopyTab}
       />
     </section>
   );

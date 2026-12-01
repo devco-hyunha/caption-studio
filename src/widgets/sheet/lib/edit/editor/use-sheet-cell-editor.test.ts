@@ -166,3 +166,28 @@ describe('useSheetCellEditor IME typing — isEditSurface 즉시 신호', () => 
     expect(hook.result.current.isEditSurface).toBe(false);
   });
 });
+
+it('편집 종료 후 예약된 초점 이탈로 다시 저장되지 않음', () => {
+  vi.useFakeTimers();
+  try {
+    const onCommitCell = vi.fn(() => true);
+    const { hook, modeRef } = renderEditor({ onCommitCell });
+    const input = document.createElement('div');
+    input.textContent = '수정한 대사';
+    hook.result.current.inputRef.current = input;
+
+    act(() => {
+      hook.result.current.beginEdit(1, 'text');
+      hook.result.current.handleEditorBlur();
+      hook.result.current.endEdit(true, false);
+    });
+    expect(modeRef.current).toBe('hidden');
+    expect(hook.result.current.isEditSurface).toBe(false);
+    expect(onCommitCell).toHaveBeenCalledWith(1, 'text', '수정한 대사');
+
+    act(() => vi.runAllTimers());
+    expect(onCommitCell).toHaveBeenCalledTimes(1);
+  } finally {
+    vi.useRealTimers();
+  }
+});

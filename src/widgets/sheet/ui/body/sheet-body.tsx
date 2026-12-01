@@ -1,5 +1,5 @@
 import type { UIEvent } from 'react';
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useImperativeHandle, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useSheetSearchStore } from '@/features/sheet-search';
 import { useSheetShortkey } from '@/features/shortkey';
@@ -31,6 +31,7 @@ const SheetBody = ({
   onScrollTopChange,
   onHorizontalScroll,
   onUpdateCell,
+  finishEditRef,
   chromePortalEl = null,
 }: SheetBodyProps) => {
   const scrollContentRef = useRef<HTMLDivElement>(null);
@@ -68,7 +69,10 @@ const SheetBody = ({
     currentColumn,
     cellEvents,
     inputEvents,
+    endEdit,
   } = cellEdit;
+
+  useImperativeHandle(finishEditRef, () => () => endEdit(true, false), [endEdit]);
 
   const { searchHitKeys, time, getShortkeyActions, handleImported, toolbarActions } =
     useSheetBodyActions({

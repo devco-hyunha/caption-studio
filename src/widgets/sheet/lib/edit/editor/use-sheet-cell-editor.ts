@@ -164,10 +164,10 @@ const useSheetCellEditor = (params: UseSheetCellEditorParams): UseSheetCellEdito
   };
 
   /** 기본 커밋. keepFocus는 이동 직전용 */
-  const endEdit = (commit = true) => {
+  const endEdit = (commit = true, keepFocus = true) => {
     if (modeRef.current !== 'edit') return;
     if (commit) {
-      commitEdit(true);
+      commitEdit(keepFocus);
       return;
     }
     setEditorMode('focus', true);

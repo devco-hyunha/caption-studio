@@ -5,6 +5,7 @@ import type {
   KeyboardEvent as ReactKeyboardEvent,
   MouseEvent,
   ReactNode,
+  Ref,
   RefObject,
   UIEvent,
 } from 'react';
@@ -208,6 +209,7 @@ export interface SheetBodyProps {
   /** body 가로 스크롤 → header translateX 동기화 */
   onHorizontalScroll?: (scrollLeft: number) => void;
   onUpdateCell?: (rowIndex: number, column: SheetColumnId, value: string) => boolean;
+  finishEditRef?: Ref<Fn<void>>;
   /** 툴바·검색 패널 — sheet-head 위 슬롯에 portal */
   chromePortalEl?: HTMLElement | null;
 }
