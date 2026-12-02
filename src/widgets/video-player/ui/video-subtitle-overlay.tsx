@@ -13,10 +13,15 @@ const VideoSubtitleOverlay = ({ className }: VideoSubtitleOverlayProps) => {
 
   const html = useMemo(() => {
     if (activeIndices.length === 0) return '';
-    return activeIndices
+    const activeHtml = activeIndices
       .map((index) => asHtmlString(timelines[index]?.text).trim())
       .filter(Boolean)
       .join('<br />');
+    if (!activeHtml) return '';
+
+    const template = document.createElement('template');
+    template.innerHTML = activeHtml;
+    return template.content.textContent?.trim() ? activeHtml : '';
   }, [activeIndices, timelines]);
 
   if (!html) return null;
